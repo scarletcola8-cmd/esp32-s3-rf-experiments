@@ -1,0 +1,49 @@
+{
+  "freq_mhz": 2480,
+  "tx_gain": 7,
+  "rx_gain": 27,
+  "noise_b": {
+    "freq": 2480,
+    "gain": 27,
+    "count": 16380,
+    "i_min": -36,
+    "i_max": 40,
+    "q_min": -39,
+    "q_max": 37,
+    "rms": 8.76,
+    "clip": 0
+  },
+  "tone_a2b": {
+    "freq": 2480,
+    "gain": 27,
+    "count": 16380,
+    "i_min": -143,
+    "i_max": 151,
+    "q_min": -147,
+    "q_max": 144,
+    "rms": 121.36,
+    "clip": 0
+  },
+  "bpsk_a2b": {
+    "freq": 2480,
+    "gain": 27,
+    "count": 16380,
+    "i_min": -161,
+    "i_max": 166,
+    "q_min": -162,
+    "q_max": 159,
+    "rms": 110.15,
+    "clip": 0
+  },
+  "bpsk_b2a": {
+    "freq": 2480,
+    "gain": 27,
+    "count": 16380,
+    "i_min": -173,
+    "i_max": 173,
+    "q_min": -174,
+    "q_max": 175,
+    "rms": 134.47,
+    "clip": 0
+  }
+}

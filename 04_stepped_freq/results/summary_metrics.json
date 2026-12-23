@@ -1,0 +1,83 @@
+{
+  "pll_lock": {
+    "board_a_in_window_1mhz": "1840\u20132786 MHz (continuous, 946 MHz span)",
+    "board_b_in_window_1mhz": "1847\u20132209 MHz and 2216\u20132791 MHz (6 MHz notch at 2210\u20132215 MHz)",
+    "both_boards_continuous_direct_vco": "2216\u20132786 MHz (570 MHz)",
+    "both_boards_divider_band": "1847\u20132209 MHz (362 MHz, 5/6 divider active)",
+    "rf_verified_freqs_mhz": [
+      2275,
+      2355,
+      2380,
+      2550,
+      2750
+    ],
+    "rf_verified_details": {
+      "2275": {
+        "a_ok": 5,
+        "b_ok": 5,
+        "snr_b": 32.708,
+        "cfo_b": -219.288,
+        "tx_gain": 0
+      },
+      "2355": {
+        "a_ok": 4,
+        "b_ok": 4,
+        "snr_b": 32.82,
+        "cfo_b": -236.275,
+        "tx_gain": 0
+      },
+      "2380": {
+        "a_ok": 6,
+        "b_ok": 6,
+        "snr_b": 29.91166666666666,
+        "cfo_b": -2129.99,
+        "tx_gain": 0
+      },
+      "2750": {
+        "a_ok": 2,
+        "b_ok": 5,
+        "snr_b": 31.202000000000005,
+        "cfo_b": -299.73400000000004,
+        "tx_gain": 0
+      },
+      "2550": {
+        "a_ok": 0,
+        "b_ok": 2,
+        "snr_b": 32.7,
+        "cfo_b": -321.39,
+        "tx_gain": 0
+      }
+    },
+    "below_2210_rf_verified": false
+  },
+  "ism_sfcw": {
+    "freqs_covered": "41/41 (2402\u20132482 MHz, step 2 MHz, B=82 MHz)",
+    "within_step_std_deg_median": 1.0,
+    "raw_oneway_across_sweep_std_deg_median": 61.88,
+    "reciprocity_across_sweep_std_deg_median": 6.51,
+    "reciprocity_across_sweep_std_deg_mean": 11.04,
+    "linear_fit_slope_rad_per_mhz": -0.0462,
+    "effective_1way_group_delay_ns": 3.68,
+    "phase_residual_from_linear_std_deg": 14.91,
+    "phase_residual_from_linear_max_deg": 38.2,
+    "idft_rect_3db_ns": 10.62,
+    "idft_rect_3db_bistatic_m": 3.18,
+    "idft_rect_pslr_db": -11.67,
+    "idft_mag_rect_3db_bistatic_m": 3.15,
+    "idft_mag_rect_pslr_db": -10.35,
+    "idft_hann_3db_bistatic_m": 5.27,
+    "idft_hann_pslr_db": -20.01,
+    "idft_ideal_rect_3db_bistatic_m": 3.18,
+    "idft_ideal_rect_pslr_db": -13.24
+  },
+  "ism_wb_ctf": {
+    "ctf_a_freqs_covered": "31/32 (2410\u20132472 MHz, 20 MHz LFM, total span 82 MHz)",
+    "overlap_phase_residual_deg_median": 4.95,
+    "overlap_pairs_count": 29,
+    "single_20mhz_3db_ns": 46.88,
+    "single_20mhz_3db_bistatic_m": 14.05,
+    "stitched_82mhz_3db_ns": 10.16,
+    "stitched_82mhz_3db_bistatic_m": 3.04,
+    "stitched_82mhz_pslr_db": -12.74
+  }
+}

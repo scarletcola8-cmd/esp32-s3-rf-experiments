@@ -1,0 +1,69 @@
+{
+  "freq_mhz": 2480,
+  "tx_gain": 6,
+  "rx_gain": 25,
+  "noise_b": {
+    "freq": 2480,
+    "gain": 25,
+    "lpf": 0,
+    "count": 16380,
+    "i_min": -14,
+    "i_max": 11,
+    "q_min": -11,
+    "q_max": 12,
+    "rms": 5.18,
+    "clip": 0
+  },
+  "lfm_raw_a2b": {
+    "freq": 2480,
+    "gain": 25,
+    "lpf": 0,
+    "count": 16380,
+    "i_min": -108,
+    "i_max": 104,
+    "q_min": -100,
+    "q_max": 108,
+    "rms": 81.83,
+    "clip": 0
+  },
+  "cw_raw_a2b": {
+    "freq": 2480,
+    "gain": 25,
+    "lpf": 0,
+    "count": 16380,
+    "i_min": -105,
+    "i_max": 103,
+    "q_min": -100,
+    "q_max": 110,
+    "rms": 90.49,
+    "clip": 0
+  },
+  "radar_a2b_meta": {
+    "frames_req": 400,
+    "interval_ms": 25,
+    "freq": 2480,
+    "rx_gain": 25,
+    "rx_lpf": 0,
+    "n": 1024,
+    "r_pre": 16,
+    "r_post": 48,
+    "ok": 400,
+    "elapsed_s": 9.999,
+    "actual_hz": 40.01
+  },
+  "radar_b2a_meta": {
+    "frames_req": 80,
+    "interval_ms": 25,
+    "freq": 2480,
+    "rx_gain": 25,
+    "rx_lpf": 0,
+    "n": 1024,
+    "r_pre": 16,
+    "r_post": 48,
+    "ok": 80,
+    "elapsed_s": 1.999,
+    "actual_hz": 40.03
+  },
+  "final_ping_a": "PONG tx=0 mode=none freq=2480 rx_gain=25 rx_lpf=0 tx_gain=6 frames=8512",
+  "final_ping_b": "PONG tx=0 mode=none freq=2480 rx_gain=25 rx_lpf=0 tx_gain=6 frames=1852"
+}
