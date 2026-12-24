@@ -1,0 +1,19 @@
+# ESP32-S3 radar and raw IQ SDR experiments
+
+> ESP32 radar and ESP32 SDR experiments on three LCKFB-ESP32S3R8N8 (ESP32-S3) boards. NoModem firmware uses the ESP32-S3 Wi-Fi radio as a software-defined radio and captures raw IQ. The work covers a two-board bistatic radar with a 20 MHz LFM waveform and pulse compression, over-the-air time/frequency transfer, stepped-frequency ranging, and three-board VLBI-style closure. Human micro-Doppler (hand wave, walking, breathing) was not separated from the empty room. Three-board closure delay and phase did not go to zero.
+
+Experiments ran from 2026-12-21 to 2026-12-23 (Asia/Shanghai). 中文 README 记录了 ESP32 雷达、原始 IQ 和双基地雷达实验。Later radar captures include Doppler and range-Doppler plots. Human micro-Doppler was still not separated from the empty room.
+
+## Overview
+
+- [README.md](README.md): Measured results, limitations, hardware, and build notes.
+- [CITATION.cff](CITATION.cff): Citation metadata for this software and these measurements.
+
+## Experiments
+
+- [01_sdr_demo/README.md](01_sdr_demo/README.md): Two-board raw IQ link at 2480 MHz: a +1 MHz tone and 1 Msps BPSK packets.
+- [02_bistatic_radar/README.md](02_bistatic_radar/README.md): Two-board bistatic radar with a 20 MHz LFM waveform and on-board pulse compression. Human micro-Doppler was not separated from the empty room.
+- [02_bistatic_radar/REPORT.md](02_bistatic_radar/REPORT.md): 2026-12-22 radar engineering report. Section 5 is the plan written before follow-on captures; later measurements did not separate human micro-Doppler from the empty room.
+- [03_ota_sync/README.md](03_ota_sync/README.md): Over-the-air two-way time and frequency transfer between two ESP32-S3 boards.
+- [04_stepped_freq/README.md](04_stepped_freq/README.md): PLL lock range and 82 MHz stepped-frequency ranging.
+- [05_vlbi_closure/README.md](05_vlbi_closure/README.md): Three-board VLBI-style closure on ESP32-S3 raw IQ captures. Closure delay and phase did not go to zero. The README describes this as a VLBI-style closure test, not an astronomical VLBI observation.
