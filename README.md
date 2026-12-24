@@ -1,10 +1,41 @@
+# ESP32-S3 Raw-IQ RF Experiments
+
 # ESP32-S3 原始 IQ 射频实验
+
+ESP32-S3 raw-IQ bistatic LFM radar, over-the-air time/frequency transfer, stepped-frequency ranging, and three-board VLBI-style closure.
+
+This repository records 2.4 GHz raw-IQ experiments on three LCKFB-ESP32S3R8N8 (ESP32-S3) boards, using the raw-IQ SDR components from the open-source [NoModem](https://github.com/jonathanmuller/NoModem) project. The boards have independent crystals and onboard PCB antennas. Experiments ran from 2026-12-21 to 2026-12-23 (Asia/Shanghai). Firmware, host scripts, raw captures, and measured plots are included.
+
+**What was measured**
+
+- Two-board raw-IQ link at 2480 MHz and 40 MS/s: a +1 MHz tone (CFO −2.7 kHz, NB-SNR 66.7 dB) and 1 Msps BPSK packets decoded as `NO-MODEM-S3-OK!` with CRC-8 pass and 0 bit errors (A→B SNR 29.5 dB, EVM 3.4%; B→A SNR 30.4 dB, EVM 3.0%).
+- Two-board bistatic 20 MHz periodic LFM radar at 2480 MHz, 40 MS/s, PRF 40 Hz. The two boards do not share a clock. Coherence is recovered in software by per-period complex normalization to the strongest compressed peak (the direct-path reference) plus sub-bin alignment. Live results at tx_gain 6, rx_gain 25: raw baseband SNR 25.47 dB; pulse-compressed direct-path SNR 47.61 dB; pulse-compression PSLR 41.69 dB; 40.01 Hz (400/400 frames); phase jitter 2.566 rad before and 0.1142 rad after direct-path referencing; MTI static-clutter suppression 16.71 dB. Bistatic range resolution at 20 MHz is about 15 m.
+- Over-the-air two-way time/frequency transfer over 274 bidirectional rounds. After compensating a 12.500 ns receive-timestamp quantization step, one-way ranging 1σ = 84.5 ps (2.54 cm), IQR 77.4 ps. Envelope TOA drift slope +0.8278 ppm and carrier CFO +0.8298 ppm agreed to −1.97 ± 5.93 ppb.
+- Stepped-frequency ranging over 2402–2482 MHz (41 tones, 82 MHz): bistatic resolution 3.18 m (PSLR −11.67 dB), versus 14.05 m for a single 20 MHz LFM.
+- Three-board VLBI-style closure at 2480 MHz with 20 MHz LFM.
+
+**What was not achieved**
+
+- Human micro-Doppler (hand wave, walking, breathing) could not be separated from the empty room.
+- Three-board closure delay and closure phase did not go to zero.
+
+Cite this repository with [CITATION.cff](CITATION.cff). Licensed under AGPL-3.0 because the firmware depends on NoModem (AGPL-3.0).
+
+![Share image: ESP32-S3 raw-IQ RF experiments](docs/social-preview.png)
+
+![Live ESP32-S3 pulse compression at 2480 MHz](02_bistatic_radar/results/live_raw_pulse_compression.png)
+
+![Live ESP32-S3 bistatic range-Doppler capture](02_bistatic_radar/results/live_range_doppler.png)
+
+![Over-the-air two-way time and frequency transfer](03_ota_sync/results/live_twtft_sync.png)
+
+![82 MHz stepped-frequency range profile](04_stepped_freq/results/ism_range_profile.png)
+
+![Three-board VLBI-style closure delay and phase](05_vlbi_closure/results/plots/fig3_closure_summary.png)
 
 用三块 LCKFB-ESP32S3R8N8 开发板，基于开源项目 [NoModem](https://github.com/jonathanmuller/NoModem) 的原始 IQ 收发组件，做的一组 2.4 GHz 实验：两板原始 IQ 链路、双站雷达、空口双向时间/频率传递、步进频测距、三板 VLBI 式闭合，以及人体多普勒的尝试。
 
 实验时间：2026-12-21 至 2026-12-23（上海时间）。
-
-> **English summary.** Experiments with three LCKFB-ESP32S3R8N8 (ESP32-S3) boards using the raw-IQ SDR components from the open-source NoModem project: a two-board raw-IQ BPSK link, a non-coherent bistatic radar, over-the-air two-way time/frequency transfer (one-way ranging 1σ = 84.5 ps), stepped-frequency ranging over 82 MHz (bistatic resolution 3.18 m), and a three-board VLBI-style closure test. Not achieved: human micro-Doppler (hand wave, walking, breathing) could not be separated from the empty room, and the three-board closure delay/phase did not go to zero. Licensed under AGPL-3.0 because the firmware depends on NoModem (AGPL-3.0).
 
 ## 硬件
 
@@ -22,22 +53,26 @@
 ├── 01_sdr_demo/          两板原始 IQ 链路（单音、1 Msps BPSK）
 │   ├── firmware/         sdr_demo 固件
 │   ├── host/             run_rf_tests.py、serial_run.py
-│   └── results/          原始 IQ 采集（.bin）、图表、meta.json
+│   ├── results/          原始 IQ 采集（.bin）、图表、meta.json
+│   └── README.md         English summary
 ├── 02_bistatic_radar/    双站雷达 + 后续的直达波对消、人体多普勒尝试、夜间排查
 │   ├── firmware/  host/  sim/  results/
 │   ├── REPORT.md
+│   ├── README.md                      English summary
 │   ├── direct_cancel/                 直达波自适应对消（离线）
 │   ├── quiet_baseline_20261222/       30 s 空房间基线
 │   ├── exp2_human_doppler_20261222/   人体多普勒实验 2（空房间/挥手/走动/呼吸）
 │   └── overnight_opt_20261223/        夜间链路变弱排查
 ├── 03_ota_sync/          空口双向时间/频率传递 + 载波相位相参
-│   ├── firmware/  host/  sim/  results/  REPORT.md
+│   ├── firmware/  host/  sim/  results/  REPORT.md  README.md
 ├── 04_stepped_freq/      PLL 锁定范围 + 2.4 GHz ISM 步进频
-│   ├── firmware/  host/  results/
+│   ├── firmware/  host/  results/  README.md
 ├── 05_vlbi_closure/      三板 VLBI 式闭合
-│   ├── firmware/  host/  results/
+│   ├── firmware/  host/  results/  README.md
 ├── RELEASES.md           编译好的固件 bin 的说明和 SHA256（bin 本身不在仓库里）
 ├── LICENSE               AGPL-3.0
+├── CITATION.cff          citation metadata
+├── docs/social-preview.png  GitHub social preview image (1280×640)
 └── README.md
 ```
 
