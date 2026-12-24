@@ -1,6 +1,6 @@
 # PLL Lock Range and Stepped-Frequency Ranging
 
-This experiment maps ESP32-S3 RF PLL lock and then measures 2.4 GHz ISM stepped-frequency ranging on two boards. Numbers below are from `results/summary_metrics.json` and the plots. There is no separate long-form report. Measurements are from 2026-12-22.
+This experiment maps ESP32-S3 RF PLL lock and then measures 2.4 GHz ISM stepped-frequency ranging on two LCKFB-ESP32S3R8N8 boards. The same NoModem raw IQ path used for the bistatic radar is used here. Numbers below are from `results/summary_metrics.json` and the plots. There is no separate long-form report. Measurements are from 2026-12-22.
 
 ## PLL lock (RX-only scan)
 

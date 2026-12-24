@@ -1,13 +1,14 @@
 cff-version: 1.2.0
 message: If you use this software or these measurements, please cite the repository as below.
-title: ESP32-S3 Raw-IQ RF Experiments
+title: ESP32-S3 radar and raw IQ SDR experiments
 type: software
 authors:
   - family-names: Scarlet
     given-names: Cola
     alias: scarletcola8-cmd
 abstract: >-
-  ESP32-S3 raw-IQ bistatic LFM radar, over-the-air time/frequency transfer,
+  ESP32 radar and ESP32 SDR experiments on LCKFB-ESP32S3R8N8 boards: bistatic
+  LFM radar with pulse compression, over-the-air time/frequency transfer,
   stepped-frequency ranging, and three-board VLBI-style closure. Two-board
   coherence is recovered in software by per-period complex normalization to
   the strongest compressed peak (the direct-path reference) plus sub-bin
@@ -15,12 +16,22 @@ abstract: >-
   three-board closure delay and phase did not go to zero.
 keywords:
   - ESP32-S3
+  - ESP32 radar
+  - ESP32 SDR
   - raw IQ
+  - raw I/Q
   - software-defined radio
   - bistatic radar
-  - LFM
+  - LFM radar
   - pulse compression
+  - Doppler
+  - stepped-frequency ranging
+  - VLBI
   - NoModem
+  - LCKFB-ESP32S3R8N8
+  - 双基地雷达
+  - ESP32 雷达
+  - 原始 IQ
 license: AGPL-3.0
 repository-code: https://github.com/scarletcola8-cmd/esp32-s3-rf-experiments
 url: https://github.com/scarletcola8-cmd/esp32-s3-rf-experiments
