@@ -1,15 +1,17 @@
-# ESP32-S3 Raw-IQ RF Experiments
+# ESP32-S3 radar and raw IQ SDR experiments
 
-# ESP32-S3 原始 IQ 射频实验
+# ESP32-S3 雷达与原始 IQ 软件无线电实验
 
-ESP32-S3 raw-IQ bistatic LFM radar, over-the-air time/frequency transfer, stepped-frequency ranging, and three-board VLBI-style closure.
+ESP32 radar and ESP32 SDR experiments on LCKFB-ESP32S3R8N8 boards: bistatic LFM radar with pulse compression, over-the-air time/frequency transfer, stepped-frequency ranging, and three-board VLBI-style closure.
 
-This repository records 2.4 GHz raw-IQ experiments on three LCKFB-ESP32S3R8N8 (ESP32-S3) boards, using the raw-IQ SDR components from the open-source [NoModem](https://github.com/jonathanmuller/NoModem) project. The boards have independent crystals and onboard PCB antennas. Experiments ran from 2026-12-21 to 2026-12-23 (Asia/Shanghai). Firmware, host scripts, raw captures, and measured plots are included.
+This repository records 2.4 GHz ESP32-S3 radar and ESP32 SDR experiments on three LCKFB-ESP32S3R8N8 boards. Firmware from the open-source [NoModem](https://github.com/jonathanmuller/NoModem) project uses the ESP32-S3 Wi-Fi radio as a software-defined radio and captures raw IQ (raw I/Q) samples instead of ordinary Wi-Fi packets. The boards have independent crystals and onboard PCB antennas. Experiments ran from 2026-12-21 to 2026-12-23 (Asia/Shanghai). Firmware, host scripts, raw captures, and measured plots are included.
+
+The radar work is a two-board bistatic radar: one board transmits a 20 MHz LFM radar waveform and the other receives it. Pulse compression runs on the board. Later captures include Doppler and range-Doppler plots. Human micro-Doppler was not separated from the empty room.
 
 **What was measured**
 
-- Two-board raw-IQ link at 2480 MHz and 40 MS/s: a +1 MHz tone (CFO −2.7 kHz, NB-SNR 66.7 dB) and 1 Msps BPSK packets decoded as `NO-MODEM-S3-OK!` with CRC-8 pass and 0 bit errors (A→B SNR 29.5 dB, EVM 3.4%; B→A SNR 30.4 dB, EVM 3.0%).
-- Two-board bistatic 20 MHz periodic LFM radar at 2480 MHz, 40 MS/s, PRF 40 Hz. The two boards do not share a clock. Coherence is recovered in software by per-period complex normalization to the strongest compressed peak (the direct-path reference) plus sub-bin alignment. Live results at tx_gain 6, rx_gain 25: raw baseband SNR 25.47 dB; pulse-compressed direct-path SNR 47.61 dB; pulse-compression PSLR 41.69 dB; 40.01 Hz (400/400 frames); phase jitter 2.566 rad before and 0.1142 rad after direct-path referencing; MTI static-clutter suppression 16.71 dB. Bistatic range resolution at 20 MHz is about 15 m.
+- Two-board raw IQ link at 2480 MHz and 40 MS/s: a +1 MHz tone (CFO −2.7 kHz, NB-SNR 66.7 dB) and 1 Msps BPSK packets decoded as `NO-MODEM-S3-OK!` with CRC-8 pass and 0 bit errors (A→B SNR 29.5 dB, EVM 3.4%; B→A SNR 30.4 dB, EVM 3.0%).
+- Two-board bistatic radar with a 20 MHz periodic LFM waveform at 2480 MHz, 40 MS/s, PRF 40 Hz. The two boards do not share a clock. Coherence is recovered in software by per-period complex normalization to the strongest compressed peak (the direct-path reference) plus sub-bin alignment. Live results at tx_gain 6, rx_gain 25: raw baseband SNR 25.47 dB; pulse-compressed direct-path SNR 47.61 dB; pulse compression PSLR 41.69 dB; 40.01 Hz (400/400 frames); phase jitter 2.566 rad before and 0.1142 rad after direct-path referencing; MTI static-clutter suppression 16.71 dB. Bistatic range resolution at 20 MHz is about 15 m.
 - Over-the-air two-way time/frequency transfer over 274 bidirectional rounds. After compensating a 12.500 ns receive-timestamp quantization step, one-way ranging 1σ = 84.5 ps (2.54 cm), IQR 77.4 ps. Envelope TOA drift slope +0.8278 ppm and carrier CFO +0.8298 ppm agreed to −1.97 ± 5.93 ppb.
 - Stepped-frequency ranging over 2402–2482 MHz (41 tones, 82 MHz): bistatic resolution 3.18 m (PSLR −11.67 dB), versus 14.05 m for a single 20 MHz LFM.
 - Three-board VLBI-style closure at 2480 MHz with 20 MHz LFM.
@@ -21,7 +23,7 @@ This repository records 2.4 GHz raw-IQ experiments on three LCKFB-ESP32S3R8N8 (E
 
 Cite this repository with [CITATION.cff](CITATION.cff). Licensed under AGPL-3.0 because the firmware depends on NoModem (AGPL-3.0).
 
-![Share image: ESP32-S3 raw-IQ RF experiments](docs/social-preview.png)
+![Share image: ESP32-S3 radar and raw IQ SDR experiments](docs/social-preview.png)
 
 ![Live ESP32-S3 pulse compression at 2480 MHz](02_bistatic_radar/results/live_raw_pulse_compression.png)
 
@@ -33,7 +35,7 @@ Cite this repository with [CITATION.cff](CITATION.cff). Licensed under AGPL-3.0 
 
 ![Three-board VLBI-style closure delay and phase](05_vlbi_closure/results/plots/fig3_closure_summary.png)
 
-用三块 LCKFB-ESP32S3R8N8 开发板，基于开源项目 [NoModem](https://github.com/jonathanmuller/NoModem) 的原始 IQ 收发组件，做的一组 2.4 GHz 实验：两板原始 IQ 链路、双站雷达、空口双向时间/频率传递、步进频测距、三板 VLBI 式闭合，以及人体多普勒的尝试。
+用三块 LCKFB-ESP32S3R8N8 开发板，基于开源项目 [NoModem](https://github.com/jonathanmuller/NoModem) 的原始 IQ 收发组件，做的一组 2.4 GHz ESP32 雷达和软件无线电实验：两板原始 IQ 链路、双基地雷达（双站雷达）、空口双向时间/频率传递、步进频测距、三板 VLBI 式闭合，以及人体多普勒的尝试。板上脉冲压缩和多普勒图都有记录。人体微多普勒没有从空房间里分开。
 
 实验时间：2026-12-21 至 2026-12-23（上海时间）。
 
@@ -44,7 +46,7 @@ Cite this repository with [CITATION.cff](CITATION.cff). Licensed under AGPL-3.0 
   - 板 B：MAC `d8:85:ac:df:68:50`
   - 板 C：MAC `d8:85:ac:df:73:44`（第三块板，VLBI 实验开始使用）
 - 主机：Mac mini，通过 USB 串口控制板子。host 脚本里的串口默认值是当时 Mac 上的 `/dev/cu.usbmodem*`，换电脑要改。
-- 射频：ESP32-S3 的 Wi-Fi 射频，通过 esp_sdr 以 40 MS/s、10 bit 收发原始 IQ。实验大多在 2480 MHz 进行。
+- 射频：把 ESP32-S3 的 Wi-Fi 射频当作软件无线电（ESP32 SDR），通过 esp_sdr 以 40 MS/s、10 bit 收发原始 IQ（raw IQ / raw I/Q）。实验大多在 2480 MHz 进行。
 
 ## 目录结构
 
@@ -55,7 +57,7 @@ Cite this repository with [CITATION.cff](CITATION.cff). Licensed under AGPL-3.0 
 │   ├── host/             run_rf_tests.py、serial_run.py
 │   ├── results/          原始 IQ 采集（.bin）、图表、meta.json
 │   └── README.md         English summary
-├── 02_bistatic_radar/    双站雷达 + 后续的直达波对消、人体多普勒尝试、夜间排查
+├── 02_bistatic_radar/    双基地雷达 / 双站雷达 + 后续的直达波对消、人体多普勒尝试、夜间排查
 │   ├── firmware/  host/  sim/  results/
 │   ├── REPORT.md
 │   ├── README.md                      English summary
@@ -90,7 +92,7 @@ Cite this repository with [CITATION.cff](CITATION.cff). Licensed under AGPL-3.0 
 
 另外编译过 NoModem 自带的 `cell_scan`，但没有它在板上运行或扫到 LTE 小区的记录。
 
-### 2. 双站雷达（`02_bistatic_radar`，12-22 凌晨，2 块板）
+### 2. 双基地雷达 / 双站雷达（`02_bistatic_radar`，12-22 凌晨，2 块板）
 
 2480 MHz，40 MS/s，20 MHz 周期 LFM（N=1024），PRF 40 Hz。脉冲压缩在板上做，每帧输出 64 个距离格。两板晶振独立，靠逐周期的直达波复数归一化和亚格对齐，在软件上实现相参。实测（tx_gain 6，rx_gain 25）：
 
@@ -193,4 +195,4 @@ host 和仿真脚本需要 Python 3、numpy、scipy、matplotlib，连板子的�
 
 - [NoModem](https://github.com/jonathanmuller/NoModem)：把 ESP32-S3 的 Wi-Fi 射频当成 SDR，提供原始 IQ 收发组件。
 - [ESPARGOS esp-sdr](https://github.com/ESPARGOS/esp-sdr)：NoModem 的原始 IQ 引擎来自这个项目。
-- 双站雷达参考了 [KrakenSDR / Heimdall](https://github.com/krakenrf/heimdall_daq_fw)、[gr-radar](https://github.com/kit-cel/gr-radar) 和 [esp-csi](https://github.com/espressif/esp-csi)，见雷达报告第 1 节。
+- 双基地雷达参考了 [KrakenSDR / Heimdall](https://github.com/krakenrf/heimdall_daq_fw)、[gr-radar](https://github.com/kit-cel/gr-radar) 和 [esp-csi](https://github.com/espressif/esp-csi)，见雷达报告第 1 节。

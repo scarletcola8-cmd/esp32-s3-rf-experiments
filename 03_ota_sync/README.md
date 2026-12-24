@@ -1,6 +1,6 @@
 # Over-the-Air Two-Way Time and Frequency Transfer
 
-Two ESP32-S3 boards exchange a bidirectional ping-pong LFM handshake at 2480 MHz (N=1024, 20 MHz, 1.5 ms turnaround) over 274 rounds. The boards have independent crystals. Measurements are from 2026-12-22. See [REPORT.md](REPORT.md).
+Two LCKFB-ESP32S3R8N8 boards exchange a bidirectional ping-pong LFM handshake at 2480 MHz (N=1024, 20 MHz, 1.5 ms turnaround) over 274 rounds. The firmware uses NoModem raw IQ capture on the ESP32-S3 Wi-Fi radio. The boards have independent crystals. Measurements are from 2026-12-22. See [REPORT.md](REPORT.md).
 
 ## Results
 

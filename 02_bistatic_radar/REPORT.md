@@ -1,6 +1,8 @@
 # ESP32-S3 Two-Board Non-Coherent Bistatic Radar — Closed-Loop Engineering Report
 
-**Date**: 2026-12-22 (Asia/Shanghai, UTC+8)  
+> Later measurements on 2026-12-22 and 2026-12-23 did not separate human micro-Doppler (hand wave, walking, breathing) from the empty room. Section 5 below is the 2026-12-22 plan written before those follow-on captures. The repository README records the later result.
+
+**Date**: 2026-12-22 (Asia/Shanghai, UTC+8)
 **Hardware**: Two ESP32-S3 boards (QFN56 rev v0.2, 8 MB Flash, 8 MB PSRAM, USB-Serial/JTAG) connected to Mac mini:
 - **Board A**: `/dev/cu.usbmodem3112401` (MAC `d8:85:ac:df:6b:d8`)
 - **Board B**: `/dev/cu.usbmodem314401` (MAC `d8:85:ac:df:68:50`)
