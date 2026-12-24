@@ -15,7 +15,7 @@ Experiments ran from 2026-12-21 to 2026-12-23 (Asia/Shanghai). 中文 README 记
 - [01_sdr_demo/README.md](01_sdr_demo/README.md): Two-board raw IQ link at 2480 MHz: a +1 MHz tone and 1 Msps BPSK packets.
 - [02_bistatic_radar/README.md](02_bistatic_radar/README.md): Two-board bistatic radar with a 20 MHz LFM waveform and on-board pulse compression. Human micro-Doppler was not separated from the empty room.
 - [02_bistatic_radar/REPORT.md](02_bistatic_radar/REPORT.md): 2026-12-22 radar engineering report. Section 5 is the plan written before follow-on captures; later measurements did not separate human micro-Doppler from the empty room.
-- [02_bistatic_radar/three_board_20261225/README.md](02_bistatic_radar/three_board_20261225/README.md): 2026-12-25 three-board stationary 6-link ISM matrix and simultaneous 1-TX / 2-RX empty-room study separating receiver-local ±13.30 Hz spurs from common-mode TX drift.
+- [02_bistatic_radar/three_board_20261225/README.md](02_bistatic_radar/three_board_20261225/README.md): 2026-12-25 three-board stationary 6-link ISM matrix and simultaneous 1-TX / 2-RX empty-room study. Simultaneous A→B shows a ±13.30 Hz spur and A→C does not. The 1 s peak-amplitude drift is common to both receivers.
 - [03_ota_sync/README.md](03_ota_sync/README.md): Over-the-air two-way time and frequency transfer between two ESP32-S3 boards.
 - [04_stepped_freq/README.md](04_stepped_freq/README.md): PLL lock range and 82 MHz stepped-frequency ranging.
 - [05_vlbi_closure/README.md](05_vlbi_closure/README.md): Three-board VLBI-style closure on ESP32-S3 raw IQ captures. Closure delay and phase did not go to zero. The README describes this as a VLBI-style closure test, not an astronomical VLBI observation.

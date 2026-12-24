@@ -25,7 +25,7 @@ Settings: `tx_gain=6`, `rx_gain=22`, `rx_lpf=0`, 80 frames @ 40 Hz per directed 
 Key observations:
 - **Reciprocity:** `A↔B` agrees within `+0.29` to `+0.55 dB` and `A↔C` within `+0.35` to `+0.65 dB` across the entire 80 MHz ISM span, reflecting a small per-board RF chain gain offset.
 - **Link-dependent frequency selectivity:** `A↔B` and `A↔C` roll off by ~4.3–4.7 dB from 2402 to 2480 MHz, whereas the weaker `B↔C` pair (~15–22 dB below `A↔B`) peaks near 2437 MHz (`9.98 / 11.04`) rather than 2402 MHz (`7.04 / 8.77`), confirming antenna-orientation and indoor multipath selectivity rather than a single uniform chip roll-off.
-- **Wideband ISM interference rejection (vs. scalar power/RSSI):** During `2402 MHz B→C`, a transient ambient 2.4 GHz packet pushed raw baseband `sig_rms` to `187.03` (versus `16.66–20.39` on adjacent channels), yet LFM pulse compression still yielded a clean median peak of `7.04` with zero clipping. Similarly, `2437 MHz A→C` saw `sig_rms = 139.35` with a clean `med_peak = 38.74`.
+- **Raw baseband RMS versus compressed peak:** On `2402 MHz B→C`, raw baseband `sig_rms` was `187.03`, much higher than the compressed peak. Pulse compression still returned the listed median peak of `7.04` with zero clipping. On `2437 MHz A→C`, raw baseband `sig_rms` was `139.35`, much higher than the compressed peak, while pulse compression still returned the listed median peak of `38.74` with zero clipping. The capture does not identify the source of the elevated raw RMS.
 
 ## 2. Simultaneous 1-TX, 2-RX Stationary Captures (`A → B & C`) / 1 发 2 收同步空房间采集
 
@@ -47,14 +47,14 @@ Board A transmitted continuous 20 MHz LFM while Boards B and C simultaneously ca
 | Metric | 2402 MHz (`tx4/rx18`) | 2480 MHz (`tx6/rx20`) | Physical interpretation / 物理解释 |
 |---|---:|---:|---|
 | Frame-to-frame peak correlation `r_peak_raw` | +0.180 | +0.064 | Fast 25 ms fluctuations are dominated by independent receiver noise |
-| **1 s smoothed peak drift `r_peak_1s_drift`** | **+0.724** | **+0.853** | **Slow (<1 Hz) peak-amplitude drift is common-mode (TX-side power/thermal drift on Board A)** |
+| **1 s smoothed peak drift `r_peak_1s_drift`** | **+0.724** | **+0.853** | **Slow (<1 Hz) peak-amplitude drift is common to both receivers, consistent with a source on the transmit side or in the shared path** |
 | +1 bin phase correlation `r_phase_p1` | +0.036 | +0.060 | Phase jitter and spurs on +1 bin are receiver-pair / receiver-local |
 | CFO correlation `r_cfo` | +0.083 | +0.241 | Dominated by independent crystal offsets of B and C |
 
 ### Two open questions answered by adding the third board / 三板同步回答的两个遗留问题
 
-1. **Source of the ±13.3 Hz quiet-room spur (open since 2026-12-22):** Previously (`02_bistatic_radar/README.md`, `overnight_opt_20261223/NOTE.md`), a spur near ±13.3 Hz (≈ PRF/3 at 40 Hz) appeared on `A→B` with unknown origin. In simultaneous `A → B & C` captures, `A→B` exhibits ±13.30 Hz at −33.2 to −36.5 dB and 2.22°–2.72° +1 bin phase std (with large CFO: −5.4 to −6.1 kHz), whereas Board C simultaneously receiving the **exact same transmission from A** shows **no ±13.30 Hz spur** and **3.3×–6.3× tighter +1 bin phase stability (0.672° at 2402 MHz, 0.431° at 2480 MHz)** despite ~4 dB lower peak amplitude. This rules out transmitter A and room motion as the cause and localizes the ±13.3 Hz spur to the receiver-B / A–B frequency-offset path.
-2. **Source of slow empty-room amplitude drift (noted in `overnight_opt_20261223/NOTE.md`):** The 1-second smoothed strongest-peak amplitude correlates strongly between independent receivers B and C (`r = +0.724` at 2402 MHz, `r = +0.853` at 2480 MHz). That confirms the slow (<1 Hz) amplitude wander is common-mode from transmitter A (PA/DAC thermal drift during continuous TX), explaining why single-link amplitude-only sensing can mistake TX drift for slow breathing or room motion.
+1. **±13.30 Hz quiet-room spur (noted since 2026-12-22):** Previously (`02_bistatic_radar/README.md`, `overnight_opt_20261223/NOTE.md`), a spur near ±13.3 Hz (≈ PRF/3 at 40 Hz) appeared on `A→B` with unknown origin. In simultaneous `A → B & C` captures, `A→B` exhibits ±13.30 Hz at −33.2 to −36.5 dB and 2.22°–2.72° +1 bin phase std (with large CFO: −5.4 to −6.1 kHz), whereas Board C simultaneously receiving the **exact same transmission from A** shows **no ±13.30 Hz spur** and **3.3×–6.3× tighter +1 bin phase stability (0.672° at 2402 MHz, 0.431° at 2480 MHz)** despite ~4 dB lower peak amplitude. Simultaneous A→B shows the spur and A→C does not. This makes a transmitter-only or room-wide cause less likely and points toward the B receive path. The cause is not proven.
+2. **Slow empty-room amplitude drift (noted in `overnight_opt_20261223/NOTE.md`):** The 1-second smoothed strongest-peak amplitude correlates strongly between independent receivers B and C (`r = +0.724` at 2402 MHz, `r = +0.853` at 2480 MHz). The slow (<1 Hz) drift is common to both receivers, which is consistent with a source on the transmit side or in the shared path.
 
 ## Files in this folder
 - `summary.json`: Full 6-link ISM matrix and dual-RX run metadata.
