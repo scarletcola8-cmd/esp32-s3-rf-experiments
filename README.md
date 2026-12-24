@@ -21,6 +21,8 @@ The radar work is a two-board bistatic radar: one board transmits a 20 MHz LFM r
 - Human micro-Doppler (hand wave, walking, breathing) could not be separated from the empty room.
 - Three-board closure delay and closure phase did not go to zero.
 
+For a side-by-side comparison with open-source ESP32 radar, ESP32 SDR, raw IQ, and Wi-Fi CSI/RSSI projects (NoModem, ESPARGOS/esp-sdr, EON23/espsdrtx, paoloinverse, esp-csi, espectre, RuView, pyespargos), see [docs/RELATED_WORK.md](docs/RELATED_WORK.md). For the 2026-12-25 three-board stationary 6-link ISM matrix and simultaneous 1-TX / 2-RX empty-room spur/drift study, see [02_bistatic_radar/three_board_20261225/README.md](02_bistatic_radar/three_board_20261225/README.md).
+
 Cite this repository with [CITATION.cff](CITATION.cff). Licensed under AGPL-3.0 because the firmware depends on NoModem (AGPL-3.0).
 
 ![Share image: ESP32-S3 radar and raw IQ SDR experiments](docs/social-preview.png)
@@ -64,7 +66,8 @@ Cite this repository with [CITATION.cff](CITATION.cff). Licensed under AGPL-3.0 
 │   ├── direct_cancel/                 直达波自适应对消（离线）
 │   ├── quiet_baseline_20261222/       30 s 空房间基线
 │   ├── exp2_human_doppler_20261222/   人体多普勒实验 2（空房间/挥手/走动/呼吸）
-│   └── overnight_opt_20261223/        夜间链路变弱排查
+│   ├── overnight_opt_20261223/        夜间链路变弱排查
+│   └── three_board_20261225/          三板静止 6 链路矩阵与 1 发 2 收同步诊断
 ├── 03_ota_sync/          空口双向时间/频率传递 + 载波相位相参
 │   ├── firmware/  host/  sim/  results/  REPORT.md  README.md
 ├── 04_stepped_freq/      PLL 锁定范围 + 2.4 GHz ISM 步进频
@@ -74,6 +77,7 @@ Cite this repository with [CITATION.cff](CITATION.cff). Licensed under AGPL-3.0 
 ├── RELEASES.md           编译好的固件 bin 的说明和 SHA256（bin 本身不在仓库里）
 ├── LICENSE               AGPL-3.0
 ├── CITATION.cff          citation metadata
+├── docs/RELATED_WORK.md     开源 ESP32 雷达 / SDR / 原始 IQ / CSI 项目对比
 ├── docs/social-preview.png  GitHub social preview image (1280×640)
 └── README.md
 ```
