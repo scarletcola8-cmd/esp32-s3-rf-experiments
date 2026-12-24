@@ -25,3 +25,4 @@ Bistatic range resolution at 20 MHz is about 15 m. A quiet-room spur near ±13.3
 - A 30 s empty-room baseline is in `quiet_baseline_20261222/`.
 - Human micro-Doppler (hand wave, walking, breathing) could not be separated from the empty room (`exp2_human_doppler_20261222/`).
 - Overnight checks of a weaker 2480 MHz direct path are in `overnight_opt_20261223/`. The cause of the drop was not determined.
+- A three-board stationary 6-link ISM sweep and simultaneous 1-TX / 2-RX empty-room study (2026-12-25) is in [`three_board_20261225/README.md`](three_board_20261225/README.md). Simultaneous `A → B & C` captures localized the ±13.30 Hz spur to receiver B (absent on C, which achieved 0.431° +1 bin phase std at 2480 MHz) and showed that 1 s slow peak-amplitude drift is common-mode TX drift (`r = +0.724` at 2402 MHz, `r = +0.853` at 2480 MHz).

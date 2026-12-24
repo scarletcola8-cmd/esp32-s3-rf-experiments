@@ -1,0 +1,36 @@
+# Related Open-Source ESP32 Radar, SDR, Raw IQ, and Wi-Fi Sensing Projects
+
+# 相关开源项目对比：ESP32 雷达、软件无线电（SDR）、原始 IQ 与 Wi-Fi 感知
+
+This page compares `scarletcola8-cmd/esp32-s3-rf-experiments` with public open-source ESP32 radar, ESP32 SDR, raw IQ, and Wi-Fi sensing repositories (checked 2026-12-25). The goal is a fair technical map of signal layers, hardware assumptions, and documented limitations—not a claim of superiority.
+
+本文档将本仓库（`scarletcola8-cmd/esp32-s3-rf-experiments`）与公开的 ESP32 雷达、ESP32 SDR、原始 IQ 及 Wi-Fi 感知开源项目做技术对比（核对日期：2026-12-25），说明各项目的信号层、硬件前提与已知边界，不夸大效果。
+
+## Side-by-side comparison / 横向对比
+
+| Project | Signal layer | TX / RX | Clocking | Waveform / Bandwidth | Primary strength | Limitations / Scope |
+|---|---|---|---|---|---|---|
+| **[jonathanmuller/NoModem](https://github.com/jonathanmuller/NoModem)** (AGPL-3.0) | Raw IQ (40 MS/s, 10-bit via `esp_sdr`) | TX + RX | Single board (tracks cellular base station) | 10 MHz working / 20 MHz experimental LTE | Full software-defined LTE modem on a $5 ESP32-S3; upstream raw-IQ driver used by this repo | Cellular protocol focus; not a radar or multi-board timing suite |
+| **[ESPARGOS/esp-sdr](https://github.com/ESPARGOS/esp-sdr)** (GPL-3.0) | Raw IQ (16 / 40 / 80 MS/s via debug path) | RX only | Single board | Arbitrary receive spectrum in 2.4 GHz ISM | Broad ESP32 family support, browser SDR viewer, SoapySDR / GNU Radio streaming | Receive-only; no TX waveform generation or active bistatic radar |
+| **[EON23/espsdrtx](https://github.com/EON23/espsdrtx)** (GPL-3.0) | Raw IQ (40 / 80 MS/s DAC replay) | TX only | Single board | Up to 16,383 complex samples (PSK/QAM, OFDM, FSK, chirp) | Arduino & ESP-IDF library for arbitrary raw-IQ transmission | Transmit-only; no receiver or pulse-compression radar pipeline |
+| **[paoloinverse/bistatic_interference_radar_esp](https://github.com/paoloinverse/bistatic_interference_radar_esp)** (MITNC-1.0) | 802.11 Wi-Fi RSSI (multipath interference variance) | Passive RX (uses existing APs/clients) | Asynchronous packet-level | Standard 802.11 packets | Proven indoor intruder / motion detection with zero extra hardware and existing Wi-Fi | Scalar RSSI only; no raw IQ, no carrier phase, no range compression |
+| **[espressif/esp-csi](https://github.com/espressif/esp-csi)** (Apache-2.0) | 802.11 Wi-Fi CSI (subcarrier amplitude & phase) | Standard Wi-Fi frames | Packet-level Wi-Fi sync | 20 / 40 MHz Wi-Fi subcarriers | Official Espressif CSI demos for indoor positioning and human motion | Tied to 802.11 packet format; cannot transmit custom LFM or stepped-frequency radar waveforms |
+| **[francescopace/espectre](https://github.com/francescopace/espectre)** (GPL-3.0 / commercial) | 802.11 Wi-Fi CSI | Standard Wi-Fi frames | Packet-level Wi-Fi sync | Standard Wi-Fi CSI | Production-oriented Wi-Fi motion sensing (C++ SDK, ESPHome, Matter, CLI) | Wi-Fi CSI layer only; not a raw-IQ SDR or active radar |
+| **[ruvnet/RuView](https://github.com/ruvnet/RuView)** (MIT) | 802.11 Wi-Fi CSI | Standard Wi-Fi frames | Packet-level Wi-Fi sync | Standard Wi-Fi CSI | Wi-Fi spatial intelligence, presence, and vital-sign sensing ecosystem | Wi-Fi CSI layer only; not raw-IQ waveform radar |
+| **[ESPARGOS/pyespargos](https://github.com/ESPARGOS/pyespargos)** (LGPL-3.0) | Multi-antenna Wi-Fi CSI phased array | RX array (ESPARGOS One hardware) | Hardware clock-synchronized array | Wi-Fi CSI across 2×4 / phased-array elements | Coherent angle-of-arrival (AoA), localization, and passive sensing on dedicated array hardware | Requires custom clock-synchronized ESPARGOS hardware, not standalone stock dev boards |
+| **This repo: [esp32-s3-rf-experiments](https://github.com/scarletcola8-cmd/esp32-s3-rf-experiments)** (AGPL-3.0) | Raw IQ (40 MS/s, 10-bit via NoModem `esp_sdr`) | Two- & three-board TX + RX | Independent crystals (no shared clock) | 20 MHz periodic LFM (pulse compression), 82 MHz stepped-frequency, BPSK | End-to-end raw-IQ bistatic radar, on-board pulse compression (41.69 dB PSLR), 84.5 ps OTA two-way timing, 3.18 m stepped-frequency ranging, 3-board simultaneous dual-RX characterization, plus raw captures | **Human micro-Doppler (hand wave, walking, breathing) was not separated from the empty room.** **Three-board VLBI-style closure delay and phase did not go to zero.** Direct-path normalization divides by the strongest compressed peak and does not prove geometric line of sight. |
+
+## Fair engineering comparison / 客观工程对比
+
+### 1. Raw IQ active bistatic radar vs. 802.11 CSI and RSSI sensing
+- **Indoor human motion detection:** If your goal is detecting whether a person is moving in a room using commodity ESP32 boards, Wi-Fi CSI projects (`espressif/esp-csi`, `francescopace/espectre`, `ruvnet/RuView`) and passive RSSI multipath radar (`paoloinverse/bistatic_interference_radar_esp`) are far more practical today. In our raw-IQ bistatic radar experiments (`02_bistatic_radar/`), human micro-Doppler (hand wave, walking, breathing) could **not** be separated from the empty room.
+- **Why raw IQ still matters:** CSI and RSSI operate on top of fixed 802.11 packets. Bypassing the Wi-Fi modem via `esp_sdr` (from `NoModem`) exposes 40 MS/s complex baseband samples directly, allowing custom LFM pulse compression, 82 MHz stepped-frequency synthesis (3.18 m bistatic resolution), sub-nanosecond two-way time/frequency transfer (84.5 ps 1σ), and wideband interference rejection.
+- **Measured interference rejection vs. scalar power:** In our 3-board stationary ISM sweep (`02_bistatic_radar/three_board_20261225/`), a transient 2.4 GHz Wi-Fi burst pushed raw baseband `sig_rms` on `2402 MHz B→C` to `187.03` (roughly 10× normal), yet LFM pulse compression still recovered a clean median peak of `7.04` with zero clipping—illustrating the processing-gain difference between coherent matched filtering and scalar power/RSSI variance.
+
+### 2. Independent-crystal boards vs. clock-synchronized arrays
+- Dedicated arrays such as ESPARGOS One (`ESPARGOS/pyespargos`) distribute a shared clock across receivers for hardware phase coherence.
+- Our experiments deliberately use three unmodified, independent-crystal LCKFB-ESP32S3R8N8 boards with onboard PCB antennas. Software direct-path referencing (dividing each frame by its strongest compressed peak) reduces phase jitter from `2.566 rad` to `0.1142 rad` on a single link, and simultaneous 1-TX / 2-RX captures (`02_bistatic_radar/three_board_20261225/`) separate receiver-local spurs (±13.30 Hz on B only) from common-mode TX amplitude drift (`r = +0.724` to `+0.853` across B and C). However, independent crystals and finite SNR still prevented three-board VLBI-style closure delay and phase from reaching zero (`05_vlbi_closure/`).
+
+### 3. 中文要点总结
+- **如果你的目标是室内人体运动检测**：优先看 Wi-Fi CSI 路线（`espressif/esp-csi`、`espectre`、`RuView`）或被动 802.11 RSSI 干涉雷达（`paoloinverse/bistatic_interference_radar_esp`）。本仓库的原始 IQ 双基地雷达目前**未能**把挥手、走动、呼吸等人体微多普勒从空房间背景中分离出来。
+- **如果你的目标是研究 ESP32 原始 IQ 雷达与软件无线电（ESP32 SDR / ESP32-S3 雷达 / 双基地雷达）**：`NoModem` 提供了底层的 `esp_sdr` 收发驱动，`ESPARGOS/esp-sdr` 偏重多芯片原始 IQ 接收，`EON23/espsdrtx` 偏重原始 IQ 发射；本仓库则补充了多板独立晶振条件下的完整收发实测——包括板上 20 MHz LFM 脉冲压缩、空口双向时频传递（84.5 ps）、82 MHz 步进频测距（3.18 m）、三板静止 6 链路矩阵与 1 发 2 收同步底噪诊断，以及完整的失败边界记录。
